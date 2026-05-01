@@ -4,18 +4,25 @@
 <meta charset="UTF-8">
 <title>Чи ямар дүр вэ?</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+
 <style>
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
-  background: radial-gradient(circle at center, #8B0000, #000000); how to add pictures
+
+  background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)),
+    url("https://wallpapercave.com/wp/wp1839578.jpg");
+  background-size: cover;
+  background-position: center;
+
   color: white;
   height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
 .container {
   width: 420px;
   padding: 35px;
@@ -28,6 +35,13 @@ body {
 h1, h2 {
   color: #ff2a2a;
   text-shadow: 0 0 15px red;
+}
+
+.title-font {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color:#8B0000;
 }
 
 input {
@@ -60,24 +74,71 @@ button:hover {
 .hidden { display: none; }
 
 img {
-  width: 200px;
+  width: 220px;
   margin-top: 15px;
-  border-radius: 10px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px red;
+}
+/* other styles above */
+
+.container {
+  width: 420px;
+  padding: 35px;
+  text-align: center;
+  background: rgba(51, 25, 25, 0.9);
+  border-radius: 15px;
+  box-shadow: 0 0 25px red;
+
+  /*  ADD THIS */
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.more {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.9;
+  padding: 10px;
+  border-top: 1px solid rgba(255,0,0,0.3);
+}
+
+.more h3 {
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px red;
+}
+
+.more p {
+  line-height: 1.4;
 }
 </style>
 </head>
 
 <body>
 
+
 <div class="container" id="start">
   <h1>Чи ямар дүр вэ?</h1>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+  <p class="title-font">Stranger Things</p>
 
-<p style="font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 2px; color:#8B0000">
-  Stranger Things
-</p>
   <input id="name" placeholder="Нэрээ бич">
   <button id="startBtn">ЭХЛЭХ</button>
+  <div style="text-align:center; margin-top:10px;">
+  <button onclick="window.open('https://www.youtube.com/watch?v=b9EkMc79ZSU')">
+    ▶ Trailer үзэх
+  </button>
+</div>
+
+<div class="more">
+  <h3 style="color:#ff2a2a;">More about Stranger Things</h3>
+  <p>
+    Stranger Things бол Netflix-ийн 1980-аад онд өрнөдөг алдартай цуврал.
+    Upside Down хэмээх өөр ертөнц, туршилт, нууцлаг хүч, нөхөрлөлийн тухай өгүүлдэг.
+  </p>
+</div>
 </div>
 
 <div class="container hidden" id="quiz">
@@ -184,22 +245,41 @@ function showResult() {
   quizDiv.classList.add("hidden");
   resultDiv.classList.remove("hidden");
 
+  let total = Object.values(score).reduce((a,b) => a + b, 0);
+
+  let percentages = {};
+  for (let key in score) {
+    percentages[key] = Math.round((score[key] / total) * 100);
+  }
+
   const winner = Object.keys(score).reduce((a,b) =>
     score[a] > score[b] ? a : b
   );
 
   const data = {
     eleven:{t:`${userName}, чи Eleven`,i:"https://i.pinimg.com/736x/28/d8/42/28d842c1d62b371f9230a3251e669d86.jpg",d:"Чи хамгийн их Eleven-тэй төстэй: чимээгүй, хүчтэй, нууцлаг, үнэнч, асар их дотоод хүчтэй хүн."},
-    mike:{t:`${userName}, чи Mike`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/1/19/Mike_S02E09.jpg/revision/latest?cb=20221023181202",d:"Чи хамгийн их Mike Wheeler-тэй төстэй: халамжтай, үнэнч, зоригтой, найзууддаа үргэлж хамгаалж зогсдог хүн."},
-    max:{t:`${userName}, чи Max`,i:"https://preview.redd.it/i-dont-think-max-is-going-to-make-it-though-season-5-v0-202pqbi2p2hf1.jpeg?width=640&crop=smart&auto=webp&s=73ab6031d8e6b8b49fe9095ef16f0666052319b3",d:"Чи хамгийн их Max Mayfield-тэй төстэй: бие даасан, зоригтой, хатуу харагдавч дотроо эмзэг, үнэнч, хүчтэй хүн."},
-    dustin:{t:`${userName}, чи Dustin`,i:"https://preview.redd.it/i-think-dustin-has-a-really-good-chance-to-die-in-s4-why-v0-oyv9hkky8ix41.jpg?width=640&crop=smart&auto=webp&s=750f4e704bc1edb12f0159e3b4d337c30b918d2d",d:"Чи хамгийн их Dustin Henderson-тэй төстэй: ухаалаг, хөгжилтэй, үнэнч, сониуч, найзууддаа үнэхээр үнэн сэтгэлтэй хүн."},
-    lucas:{t:`${userName}, чи Lucas`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/0/03/Lucas_S2.png/revision/latest?cb=20230416221514",d:"Чи хамгийн их Lucas Sinclair-тэй төстэй: зоригтой, бодитой, хамгаалагч, ухаалаг шийдвэр гаргадаг, үнэнч найз хүн."},
-    will:{t:`${userName}, чи Will`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/e/e4/Will_Byers.png/revision/latest/scale-to-width/360?cb=20170124225951",d:"Чи хамгийн их Will Byers-тэй төстэй: мэдрэмтгий, дотогшоо, үнэнч, хүчтэй зүрхтэй, хэцүү үед ч тэсвэртэй хүн."}
+    mike:{t:`${userName}, чи Mike`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/1/19/Mike_S02E09.jpg",d:"Чи Mike-тэй төстэй: халамжтай, үнэнч, зоригтой."},
+    max:{t:`${userName}, чи Max`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/7/73/Max_Mayfield_-_S3.png/revision/latest/scale-to-width/360?cb=20220731231457",d:"Чи Max-тэй төстэй: бие даасан, хүчтэй."},
+    dustin:{t:`${userName}, чи Dustin`,i:"https://i.pinimg.com/736x/91/53/57/9153575ad7afc373fa1f397aecbef579.jpg",d:"Чи Dustin-тэй төстэй: ухаалаг, хөгжилтэй."},
+    lucas:{t:`${userName}, чи Lucas`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/0/03/Lucas_S2.png",d:"Чи Lucas-тэй төстэй: зоригтой, бодит."},
+    will:{t:`${userName}, чи Will`,i:"https://static.wikia.nocookie.net/strangerthings8338/images/e/e4/Will_Byers.png",d:"Чи Will-тэй төстэй: мэдрэмтгий, үнэнч."}
   };
 
   titleEl.innerText = data[winner].t;
   imgEl.src = data[winner].i;
-  descEl.innerText = data[winner].d;
+
+  const names = {
+    eleven:"Eleven", mike:"Mike", max:"Max",
+    dustin:"Dustin", lucas:"Lucas", will:"Will"
+  };
+
+  let resultHTML = data[winner].d + "<br><br>Бусад тохирол:";
+
+  for (let key in percentages) {
+    resultHTML += `<br>${names[key]} — ${percentages[key]}%`;
+  }
+
+  descEl.innerHTML = resultHTML;
 }
 </script>
 
